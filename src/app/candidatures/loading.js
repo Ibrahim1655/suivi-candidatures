@@ -1,9 +1,8 @@
 export default function Loading() {
   return (
-    <div className="d-flex justify-content-center py-5">
-      <div className="spinner-border text-primary" role="status">
-        <span className="visually-hidden">Chargement…</span>
-      </div>
+    <div className="flex justify-center py-24" role="status">
+      <span className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
+      <span className="sr-only">Chargement…</span>
     </div>
   );
 }

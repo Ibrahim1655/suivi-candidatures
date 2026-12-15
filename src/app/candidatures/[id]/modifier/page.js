@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import FilAriane from "@/components/FilAriane";
 import FormulaireCandidature from "@/components/FormulaireCandidature";
 import { getCandidature } from "@/lib/api";
 
@@ -11,15 +11,9 @@ export default async function ModifierPage({ params }) {
   if (!candidature) notFound();
 
   return (
-    <main className="container py-4" style={{ maxWidth: 800 }}>
-      <nav aria-label="breadcrumb">
-        <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link href="/candidatures">Tableau</Link></li>
-          <li className="breadcrumb-item"><Link href={`/candidatures/${id}`}>{candidature.entreprise}</Link></li>
-          <li className="breadcrumb-item active" aria-current="page">Modifier</li>
-        </ol>
-      </nav>
-      <h1 className="mb-4">Modifier la candidature</h1>
+    <main className="mx-auto max-w-3xl px-4 py-8">
+      <FilAriane liens={[{ href: "/candidatures", label: "Tableau" }, { href: `/candidatures/${id}`, label: candidature.entreprise }, { label: "Modifier" }]} />
+      <h1 className="mb-6 text-3xl font-extrabold">Modifier la candidature</h1>
       <FormulaireCandidature candidature={candidature} />
     </main>
   );

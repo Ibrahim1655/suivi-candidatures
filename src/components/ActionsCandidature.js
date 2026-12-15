@@ -19,20 +19,20 @@ export default function ActionsCandidature({ id }) {
 
   if (confirmation) {
     return (
-      <div className="alert alert-warning d-flex align-items-center justify-content-between mb-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
         <span>Supprimer définitivement cette candidature ?</span>
-        <div className="d-flex gap-2">
-          <button className="btn btn-sm btn-outline-secondary" onClick={() => setConfirmation(false)}>Annuler</button>
-          <button className="btn btn-sm btn-danger" onClick={supprimer}>Supprimer</button>
+        <div className="flex gap-2">
+          <button className="btn btn-secondaire py-1.5" onClick={() => setConfirmation(false)}>Annuler</button>
+          <button className="btn bg-rose-600 py-1.5 text-white hover:bg-rose-500" onClick={supprimer}>Supprimer</button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="d-flex gap-2">
-      <Link href={`/candidatures/${id}/modifier`} className="btn btn-primary">Modifier</Link>
-      <button className="btn btn-outline-danger" onClick={() => setConfirmation(true)}>Supprimer</button>
+    <div className="flex gap-2">
+      <Link href={`/candidatures/${id}/modifier`} className="btn btn-primaire">Modifier</Link>
+      <button className="btn btn-danger" onClick={() => setConfirmation(true)}>Supprimer</button>
     </div>
   );
 }

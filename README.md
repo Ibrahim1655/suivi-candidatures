@@ -1,6 +1,6 @@
 # Candidatures — suivi de recherche de stage et d'alternance
 
-Application **Next.js (App Router)** en **JavaScript** et **Bootstrap 5** pour suivre ses candidatures
+Application **Next.js (App Router)** en **JavaScript** et **Tailwind CSS** pour suivre ses candidatures
 dans un tableau en colonnes : À postuler → Postulé → Entretien → Offre / Refusé.
 
 ![Tableau des candidatures](docs/tableau.png)

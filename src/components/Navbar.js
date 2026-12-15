@@ -3,22 +3,19 @@ import NavLink from "@/components/NavLink";
 
 export default function Navbar() {
   return (
-    <nav className="navbar navbar-expand navbar-dark bg-dark">
-      <div className="container">
-        <Link href="/" className="navbar-brand fw-semibold">
-          📋 Candidatures
+    <nav className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 text-white">
+            C
+          </span>
+          Candidatures
         </Link>
-        <ul className="navbar-nav ms-auto">
-          <li className="nav-item">
-            <NavLink href="/">Accueil</NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink href="/candidatures">Tableau</NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink href="/candidatures/nouvelle">Ajouter</NavLink>
-          </li>
-        </ul>
+        <div className="flex gap-1">
+          <NavLink href="/">Accueil</NavLink>
+          <NavLink href="/candidatures">Tableau</NavLink>
+          <NavLink href="/candidatures/nouvelle">Ajouter</NavLink>
+        </div>
       </div>
     </nav>
   );

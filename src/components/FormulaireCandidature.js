@@ -50,60 +50,65 @@ export default function FormulaireCandidature({ candidature }) {
     router.refresh();
   }
 
-  const classeChamp = (nom) => `form-control ${erreurs[nom] ? "is-invalid" : ""}`;
+  const classeChamp = (nom) => `champ ${erreurs[nom] ? "champ-erreur" : ""}`;
+  const label = "mb-1.5 block text-sm font-semibold text-slate-700";
+  const messageErreur = (nom) =>
+    erreurs[nom] && <p className="mt-1.5 text-xs font-medium text-rose-600">{erreurs[nom]}</p>;
 
   return (
-    <form onSubmit={enregistrer} noValidate className="card shadow-sm">
-      <div className="card-body row g-3">
-        {erreurs.general && <div className="alert alert-danger">{erreurs.general}</div>}
+    <form onSubmit={enregistrer} noValidate className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-6 sm:p-8">
+        {erreurs.general && (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 sm:col-span-6">{erreurs.general}</div>
+        )}
 
-        <div className="col-md-6">
-          <label htmlFor="entreprise" className="form-label">Entreprise *</label>
-          <input id="entreprise" name="entreprise" className={classeChamp("entreprise")} value={valeurs.entreprise} onChange={modifier} />
-          <div className="invalid-feedback">{erreurs.entreprise}</div>
+        <div className="sm:col-span-3">
+          <label htmlFor="entreprise" className={label}>Entreprise *</label>
+          <input id="entreprise" name="entreprise" placeholder="Ex. Nova Banque" className={classeChamp("entreprise")} value={valeurs.entreprise} onChange={modifier} />
+          {messageErreur("entreprise")}
         </div>
-        <div className="col-md-6">
-          <label htmlFor="poste" className="form-label">Poste *</label>
-          <input id="poste" name="poste" className={classeChamp("poste")} value={valeurs.poste} onChange={modifier} />
-          <div className="invalid-feedback">{erreurs.poste}</div>
+        <div className="sm:col-span-3">
+          <label htmlFor="poste" className={label}>Poste *</label>
+          <input id="poste" name="poste" placeholder="Ex. Développeur React" className={classeChamp("poste")} value={valeurs.poste} onChange={modifier} />
+          {messageErreur("poste")}
         </div>
 
-        <div className="col-md-4">
-          <label htmlFor="type" className="form-label">Type de contrat</label>
-          <select id="type" name="type" className="form-select" value={valeurs.type} onChange={modifier}>
+        <div className="sm:col-span-2">
+          <label htmlFor="type" className={label}>Type de contrat</label>
+          <select id="type" name="type" className="champ" value={valeurs.type} onChange={modifier}>
             {TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
-        <div className="col-md-4">
-          <label htmlFor="statut" className="form-label">Statut</label>
-          <select id="statut" name="statut" className="form-select" value={valeurs.statut} onChange={modifier}>
+        <div className="sm:col-span-2">
+          <label htmlFor="statut" className={label}>Statut</label>
+          <select id="statut" name="statut" className="champ" value={valeurs.statut} onChange={modifier}>
             {STATUTS.map((s) => <option key={s}>{s}</option>)}
           </select>
         </div>
-        <div className="col-md-4">
-          <label htmlFor="date" className="form-label">Date de candidature</label>
-          <input id="date" type="date" name="date" className="form-control" value={valeurs.date} onChange={modifier} />
+        <div className="sm:col-span-2">
+          <label htmlFor="date" className={label}>Date de candidature</label>
+          <input id="date" type="date" name="date" className="champ" value={valeurs.date} onChange={modifier} />
         </div>
 
-        <div className="col-md-6">
-          <label htmlFor="lieu" className="form-label">Lieu</label>
-          <input id="lieu" name="lieu" className="form-control" value={valeurs.lieu} onChange={modifier} />
+        <div className="sm:col-span-3">
+          <label htmlFor="lieu" className={label}>Lieu</label>
+          <input id="lieu" name="lieu" placeholder="Ex. Paris 9e" className="champ" value={valeurs.lieu} onChange={modifier} />
         </div>
-        <div className="col-md-6">
-          <label htmlFor="lien" className="form-label">Lien de l&apos;offre</label>
-          <input id="lien" type="url" name="lien" placeholder="https://" className="form-control" value={valeurs.lien} onChange={modifier} />
+        <div className="sm:col-span-3">
+          <label htmlFor="lien" className={label}>Lien de l&apos;offre</label>
+          <input id="lien" type="url" name="lien" placeholder="https://" className="champ" value={valeurs.lien} onChange={modifier} />
         </div>
 
-        <div className="col-12">
-          <label htmlFor="notes" className="form-label">Notes</label>
-          <textarea id="notes" name="notes" rows={3} className="form-control" value={valeurs.notes} onChange={modifier} />
+        <div className="sm:col-span-6">
+          <label htmlFor="notes" className={label}>Notes</label>
+          <textarea id="notes" name="notes" rows={4} placeholder="Contact, date de relance, points à préparer…" className="champ" value={valeurs.notes} onChange={modifier} />
         </div>
       </div>
-      <div className="card-footer bg-white d-flex justify-content-end gap-2">
-        <button type="button" className="btn btn-outline-secondary" onClick={() => router.back()}>
+      <div className="flex justify-end gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4 sm:px-8">
+        <button type="button" className="btn btn-secondaire" onClick={() => router.back()}>
           Annuler
         </button>
-        <button type="submit" className="btn btn-primary" disabled={envoi}>
+        <button type="submit" className="btn btn-primaire" disabled={envoi}>
           {envoi ? "Enregistrement…" : "Enregistrer"}
         </button>
       </div>

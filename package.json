@@ -10,13 +10,14 @@
     "reset-demo": "node -e \"require('fs').copyFileSync('src/data/candidatures.demo.json','src/data/candidatures.json')\""
   },
   "dependencies": {
-    "bootstrap": "^5.3.8",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "eslint": "^10",
-    "eslint-config-next": "16.5.1"
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4.3.5"
   }
 }

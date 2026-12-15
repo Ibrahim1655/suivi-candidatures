@@ -8,10 +8,13 @@ export default async function CandidaturesPage() {
   const candidatures = await getCandidatures();
 
   return (
-    <main className="container-fluid px-4 py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h1 className="mb-0">Mes candidatures</h1>
-        <Link href="/candidatures/nouvelle" className="btn btn-primary">
+    <main className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-extrabold">Mes candidatures</h1>
+          <p className="mt-1 text-slate-500">Faites avancer chaque candidature avec les flèches.</p>
+        </div>
+        <Link href="/candidatures/nouvelle" className="btn btn-primaire">
           + Nouvelle candidature
         </Link>
       </div>

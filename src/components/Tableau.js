@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import CandidatureCard from "@/components/CandidatureCard";
-import { COULEURS, STATUTS, TYPES } from "@/lib/constantes";
+import { STATUTS, STYLES, TYPES } from "@/lib/constantes";
 
 // Props : candidatures (tableau reçu de la page serveur)
 export default function Tableau({ candidatures }) {
@@ -37,49 +37,53 @@ export default function Tableau({ candidatures }) {
 
   return (
     <>
-      <div className="row g-3 mb-3">
-        <div className="col-md-5">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="sm:w-80">
           <input
             type="search"
-            className="form-control"
+            className="champ"
             placeholder="Rechercher une entreprise ou un poste…"
             value={recherche}
             onChange={(e) => setRecherche(e.target.value)}
           />
         </div>
-        <div className="col-md-3">
-          <select className="form-select" value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="Tous">Stages et alternances</option>
-            {TYPES.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+          {["Tous", ...TYPES].map((t) => (
+            <button
+              key={t}
+              onClick={() => setType(t)}
+              className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${
+                type === t ? "bg-slate-900 text-white" : "text-slate-500 hover:text-slate-900"
+              }`}
+            >
+              {t === "Tous" ? "Tout" : t}
+            </button>
+          ))}
         </div>
-        <div className="col-md-4 d-flex align-items-center justify-content-md-end text-body-secondary">
-          {affichees.length} candidature(s)
-        </div>
+        <span className="text-sm text-slate-500 sm:ml-auto">{affichees.length} candidature(s)</span>
       </div>
 
-      {erreur && <div className="alert alert-danger">{erreur}</div>}
+      {erreur && <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{erreur}</div>}
 
-      <div className="row row-cols-1 row-cols-md-3 row-cols-xl-5 g-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 xl:grid-cols-5">
         {STATUTS.map((statut) => {
           const colonne = affichees.filter((c) => c.statut === statut);
           return (
-            <div key={statut} className="col">
-              <div className="colonne bg-white rounded-3 border p-2 h-100">
-                <div className="d-flex justify-content-between align-items-center px-1 mb-2">
-                  <h2 className="h6 mb-0">
-                    <span className={`badge rounded-pill text-bg-${COULEURS[statut]} me-2`}>&nbsp;</span>
-                    {statut}
-                  </h2>
-                  <span className="badge text-bg-light border">{colonne.length}</span>
-                </div>
+            <section key={statut} className="flex min-h-64 flex-col rounded-2xl bg-slate-100/80 p-3">
+              <header className="mb-3 flex items-center gap-2 px-1">
+                <span className={`h-2.5 w-2.5 rounded-full ${STYLES[statut].point}`} />
+                <h2 className="text-sm font-bold">{statut}</h2>
+                <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-500">
+                  {colonne.length}
+                </span>
+              </header>
 
+              <div className="flex flex-1 flex-col gap-2.5">
                 {colonne.length === 0 && (
-                  <p className="text-body-secondary small text-center my-4">Aucune candidature</p>
+                  <p className="flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-slate-200 text-sm text-slate-400">
+                    Aucune candidature
+                  </p>
                 )}
-
                 {colonne.map((c) => (
                   <CandidatureCard
                     key={c.id}
@@ -90,7 +94,7 @@ export default function Tableau({ candidatures }) {
                   />
                 ))}
               </div>
-            </div>
+            </section>
           );
         })}
       </div>

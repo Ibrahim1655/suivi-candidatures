@@ -1,0 +1,11 @@
+/* Ajustements non couverts par Bootstrap */
+.colonne {
+  min-height: 12rem;
+}
+.carte-candidature {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.carte-candidature:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}

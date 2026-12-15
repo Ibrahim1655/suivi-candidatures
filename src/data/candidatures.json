@@ -1,0 +1,10 @@
+[
+  { "id": 1, "entreprise": "Nova Banque", "poste": "Développeur Full-Stack Java / React", "type": "Alternance", "statut": "Postulé", "lieu": "Paris La Défense", "lien": "", "date": "2026-12-02", "notes": "Stack Spring Boot + React. Relancer mi-janvier." },
+  { "id": 2, "entreprise": "Aéro Systèmes", "poste": "Stagiaire développeur web", "type": "Stage", "statut": "Entretien", "lieu": "Vélizy", "lien": "", "date": "2026-11-24", "notes": "Entretien technique le 8 janvier : revoir JPA et les tests." },
+  { "id": 3, "entreprise": "Pixel & Co", "poste": "Développeur Next.js", "type": "Stage", "statut": "À postuler", "lieu": "Paris 11e", "lien": "", "date": "", "notes": "Agence digitale, projets e-commerce." },
+  { "id": 4, "entreprise": "GreenRail", "poste": "Développeur Front React", "type": "Alternance", "statut": "À postuler", "lieu": "Saint-Denis", "lien": "", "date": "", "notes": "" },
+  { "id": 5, "entreprise": "Medilink", "poste": "Développeur API NestJS", "type": "Stage", "statut": "Refusé", "lieu": "Paris 9e", "lien": "", "date": "2026-11-10", "notes": "Profil plus expérimenté recherché." },
+  { "id": 6, "entreprise": "DataPorte", "poste": "Stage développeur Spring Boot", "type": "Stage", "statut": "Postulé", "lieu": "Marne-la-Vallée", "lien": "", "date": "2026-12-09", "notes": "" },
+  { "id": 7, "entreprise": "Studio Lumen", "poste": "Développeur React", "type": "Stage", "statut": "Offre", "lieu": "Paris 2e", "lien": "", "date": "2026-11-05", "notes": "Offre reçue ! Réponse à donner avant le 20/12." },
+  { "id": 8, "entreprise": "Cloudéa", "poste": "Alternant développeur Full-Stack", "type": "Alternance", "statut": "Entretien", "lieu": "Issy-les-Moulineaux", "lien": "", "date": "2026-11-28", "notes": "" }
+]
